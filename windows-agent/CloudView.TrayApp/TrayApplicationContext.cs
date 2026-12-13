@@ -241,9 +241,17 @@ public sealed class TrayApplicationContext : ApplicationContext
                 var buffer = new byte[64 * 1024];
                 while (_ws.State == WebSocketState.Open && !ct.IsCancellationRequested)
                 {
-                    var result = await _ws.ReceiveAsync(buffer, ct);
+                    using var ms = new MemoryStream();
+                    WebSocketReceiveResult result;
+                    do
+                    {
+                        result = await _ws.ReceiveAsync(buffer, ct);
+                        if (result.MessageType == WebSocketMessageType.Close) break;
+                        ms.Write(buffer, 0, result.Count);
+                    } while (!result.EndOfMessage);
+
                     if (result.MessageType == WebSocketMessageType.Close) break;
-                    var json = Encoding.UTF8.GetString(buffer, 0, result.Count);
+                    var json = Encoding.UTF8.GetString(ms.ToArray());
                     try
                     {
                         await HandleSignalAsync(json);
