@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: cloudview-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-cloudview}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cloudview}
+      POSTGRES_DB: ${POSTGRES_DB:-cloudview}
+    ports:
+      - "5432:5432"
+    volumes:
+      - cloudview_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-cloudview} -d ${POSTGRES_DB:-cloudview}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  cloudview_pgdata:

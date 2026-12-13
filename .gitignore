@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+*.db
+*.sqlite3
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# .NET / Windows Agent
+bin/
+obj/
+publish/
+windows-agent/CloudView.Installer/Output/
+*.user
+*.suo
+.vs/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
