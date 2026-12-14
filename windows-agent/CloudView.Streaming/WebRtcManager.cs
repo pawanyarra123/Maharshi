@@ -37,6 +37,8 @@ public sealed class WebRtcManager : IDisposable
 
     public event Action<string>? OnConnectionStateChanged;
 
+    public event Action<string>? OnStreamingError;
+
     public WebRtcManager(
         SessionValidator sessionValidator,
         InputPolicy inputPolicy,
@@ -309,6 +311,8 @@ public sealed class WebRtcManager : IDisposable
         _ = Task.Run(async () =>
         {
             const int targetFps = 25;
+            int framesSent = 0;
+            int ticksSinceSend = 0;
 
             while (
                 !ct.IsCancellationRequested &&
@@ -321,9 +325,12 @@ public sealed class WebRtcManager : IDisposable
                         ActiveMonitorId
                     );
 
+                    bool changed = frame != null && _frameProcessor.ShouldEncodeFrame(frame);
+                    bool forceRefresh = framesSent < 5 || ticksSinceSend >= 15;
+
                     if (
                         frame != null &&
-                        _frameProcessor.ShouldEncodeFrame(frame) &&
+                        (changed || forceRefresh) &&
                         _vpxEncoder != null &&
                         _peerConnection != null
                     )
@@ -345,14 +352,18 @@ public sealed class WebRtcManager : IDisposable
                                 (uint)(90000 / targetFps),
                                 encoded
                             );
+                            framesSent++;
+                            ticksSinceSend = 0;
                         }
+                    }
+                    else
+                    {
+                        ticksSinceSend++;
                     }
                 }
                 catch (Exception ex)
                 {
-                    Console.WriteLine(
-                        $"[Capture] Frame error: {ex.Message}"
-                    );
+                    OnStreamingError?.Invoke(ex.ToString());
                 }
 
                 try

@@ -3,6 +3,7 @@ using CloudView.Security;
 using CloudView.Streaming;
 using SIPSorcery.Net;
 using SIPSorceryMedia.Abstractions;
+using SIPSorceryMedia.Encoders;
 using Xunit;
 
 namespace CloudView.Tests;
@@ -37,5 +38,15 @@ public sealed class WebRtcManagerTests
 
         Assert.False(string.IsNullOrWhiteSpace(answerSdp));
         Assert.Contains("m=video", answerSdp);
+    }
+
+    [Fact]
+    public void VpxVideoEncoder_Encodes_Bgra_Frame()
+    {
+        using var encoder = new VpxVideoEncoder();
+        var bgra = new byte[640 * 360 * 4];
+        var encoded = encoder.EncodeVideo(640, 360, bgra, VideoPixelFormatsEnum.Bgra, VideoCodecsEnum.VP8);
+        Assert.NotNull(encoded);
+        Assert.NotEmpty(encoded);
     }
 }

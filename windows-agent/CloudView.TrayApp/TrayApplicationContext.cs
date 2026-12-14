@@ -56,6 +56,11 @@ public sealed class TrayApplicationContext : ApplicationContext
             Log($"WebRTC state: {state}");
         };
 
+        _webRtc.OnStreamingError += err =>
+        {
+            Log($"Streaming error: {err}");
+        };
+
         _webRtc.OnLocalIceCandidate += (sessionId, candidate) =>
         {
             var candStr = candidate.candidate?.StartsWith("candidate:", StringComparison.Ordinal) == true
