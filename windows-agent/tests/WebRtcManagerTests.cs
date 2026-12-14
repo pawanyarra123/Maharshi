@@ -49,4 +49,25 @@ public sealed class WebRtcManagerTests
         Assert.NotNull(encoded);
         Assert.NotEmpty(encoded);
     }
+
+    [Fact]
+    public void ScreenCapture_Captures_And_Encodes_Primary_Monitor()
+    {
+        var monitorMgr = new MonitorManager();
+        using var capture = new ScreenCapture(monitorMgr);
+        var frame = capture.CaptureMonitor("PRIMARY");
+        Assert.NotNull(frame);
+        Assert.True(frame!.Width > 0 && frame.Height > 0);
+
+        using var encoder = new VpxVideoEncoder();
+        var encoded = encoder.EncodeVideo(
+            frame.Width,
+            frame.Height,
+            frame.BgraData,
+            VideoPixelFormatsEnum.Bgra,
+            VideoCodecsEnum.VP8
+        );
+        Assert.NotNull(encoded);
+        Assert.NotEmpty(encoded);
+    }
 }
