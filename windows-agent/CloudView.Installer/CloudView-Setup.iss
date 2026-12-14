@@ -19,7 +19,7 @@ Name: "{group}\CloudView Setup & Status"; Filename: "{app}\tray\CloudView.TrayAp
 
 [Run]
 Filename: "powershell.exe"; Parameters: "-ExecutionPolicy Bypass -File ""{app}\install-service.ps1"" -InstallDir ""{app}\service"""; Flags: runhidden waituntilterminated
-Filename: "{app}\tray\CloudView.TrayApp.exe"; Description: "Launch CloudView Host Setup"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\tray\CloudView.TrayApp.exe"; Description: "Launch CloudView Host Setup"; Flags: nowait postinstall skipifsilent shellexec
 
 [UninstallRun]
 Filename: "sc.exe"; Parameters: "stop CloudViewService"; RunOnceId: "StopCloudViewService"; Flags: runhidden waituntilterminated
