@@ -39,7 +39,14 @@ public sealed class ScreenCapture : IDisposable
 
         using var bitmap = new Bitmap(bounds.Width, bounds.Height, PixelFormat.Format32bppArgb);
         using var graphics = Graphics.FromImage(bitmap);
-        graphics.CopyFromScreen(bounds.Left, bounds.Top, 0, 0, new Size(bounds.Width, bounds.Height), CopyPixelOperation.SourceCopy);
+        graphics.CopyFromScreen(
+            bounds.Left,
+            bounds.Top,
+            0,
+            0,
+            new Size(bounds.Width, bounds.Height),
+            CopyPixelOperation.SourceCopy | CopyPixelOperation.CaptureBlt
+        );
 
         var rect = new Rectangle(0, 0, bitmap.Width, bitmap.Height);
         var bmpData = bitmap.LockBits(rect, ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);

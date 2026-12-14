@@ -16,7 +16,6 @@ Source: "install-service.ps1"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\CloudView Setup & Status"; Filename: "{app}\tray\CloudView.TrayApp.exe"
-Name: "{commonstartup}\CloudView Tray"; Filename: "{app}\tray\CloudView.TrayApp.exe"; Parameters: "--tray"
 
 [Run]
 Filename: "powershell.exe"; Parameters: "-ExecutionPolicy Bypass -File ""{app}\install-service.ps1"" -InstallDir ""{app}\service"""; Flags: runhidden waituntilterminated
